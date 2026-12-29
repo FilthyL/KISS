@@ -45,11 +45,11 @@ export function openHabit(store, id, day) {
     <div class="field"><label for="f-note">Note</label><input id="f-note" name="note" maxlength="160" autocomplete="off" value="${h.note}" placeholder="${/goal/i.test(h.name) ? 'what is the goal?' : 'optional'}"></div>
     <div class="field"><span class="label">Times a day</span>${stepper('times', h.times)}</div>
     <div class="acts"><button type="button" class="link" data-do="up">Move up</button><button type="button" class="link" data-do="down">Move down</button></div>
-    <div class="acts"><button type="button" class="link" data-do="drop">Take off the list</button>${main('Done')}</div>`, {
+    <div class="acts"><button type="button" class="link" data-do="drop">Remove</button>${main('Save')}</div>`, {
     submit: (f) => store.change((b) => m.editHabit(b, id, f)),
     act: {
       ...stepping({ times: { values: upTo(1, MAX_TIMES) } }), up: move(-1), down: move(1),
-      drop() { store.change((b) => m.dropHabit(b, id, day)); closeSlip(); toast('Off the list. Earlier pages keep it.'); },
+      drop() { const { habits } = store.book; store.change((b) => m.dropHabit(b, id, day)); closeSlip(); toast(`Removed “${h.name}”.`, () => store.change((b) => ({ ...b, habits }))); },
     },
   });
 }
@@ -62,21 +62,21 @@ export function openReminder(store, id) {
   const repeats = r.every > 0;
   const time = (name, label, v) => html`<div class="field"><label for="f-${name}">${label}</label><input id="f-${name}" type="time" name="${name}" value="${v}" required></div>`;
   open(html`
-    <div class="field"><label for="f-text">Say</label><input id="f-text" name="text" maxlength="80" autocomplete="off" value="${r.text}" placeholder="what should it say?"></div>
-    ${!r.sleep && html`<div class="acts" style="justify-content:flex-start"><button type="button" class="pick" data-do="once">once a day${raw(loop('once'))}</button><button type="button" class="pick" data-do="many">all day long${raw(loop('many'))}</button></div>`}
+    <div class="field"><label for="f-text">Remind me to</label><input id="f-text" name="text" maxlength="80" autocomplete="off" value="${r.text}" placeholder="stretch"></div>
+    ${!r.sleep && html`<div class="acts" style="justify-content:flex-start"><button type="button" class="pick" data-do="once">once a day${raw(loop('once'))}</button><button type="button" class="pick" data-do="many">all day${raw(loop('many'))}</button></div>`}
     <div class="field"><label for="f-from" id="l-from"></label><input id="f-from" type="time" name="from" value="${r.from}" required></div>
     ${!r.sleep && html`<div id="many">${time('to', 'Until', r.to)}<div class="field"><span class="label">Every</span>${stepper('every', repeats ? r.every : 120, everyText(repeats ? r.every : 120))}</div></div>`}
     ${r.sleep > 0 && html`<div class="field"><span class="label">Hours of sleep</span>${stepper('sleep', r.sleep)}</div>`}
-    <div class="acts">${old ? html`<button type="button" class="link" data-do="drop">Remove</button>` : html`<button type="button" class="link" data-do="never">Never mind</button>`}${main('Done')}</div>`, {
+    <div class="acts">${old ? html`<button type="button" class="link" data-do="drop">Remove</button>` : html`<button type="button" class="link" data-do="never">Never mind</button>`}${main('Save')}</div>`, {
     submit(f, form) {
-      if (!f.text.trim()) { toast('Write what it should say.'); form.elements.text.focus(); return false; }
+      if (!f.text.trim()) { toast('What should I remind you about?'); form.elements.text.focus(); return false; }
       if (!f.from || (many && !f.to)) { toast('Pick a time.'); return false; }
       store.change((b) => m.putReminder(b, { ...r, ...f, on: old ? r.on : true, every: many ? f.every : 0 }));
     },
     act: {
       ...stepping({ every: { values: EVERY, show: everyText }, sleep: { values: upTo(4, 12) } }),
       once: () => mode(false), many: () => mode(true), never: closeSlip,
-      drop() { store.change((b) => m.dropReminder(b, id)); closeSlip(); },
+      drop() { const { reminders } = store.book; store.change((b) => m.dropReminder(b, id)); closeSlip(); toast(`Removed “${r.text}”.`, () => store.change((b) => ({ ...b, reminders }))); },
     },
   });
   let many = repeats;
@@ -93,19 +93,19 @@ export function openReminder(store, id) {
 export function openSticker(book, key, swap) {
   const a = animal(book.days[key].animal);
   open(html`<div class="portrait">${raw(drawAnimal(a, { happy: true }))}<h2>${a.name}</h2><p class="note">${longDate(key)}</p></div>
-    <div class="acts">${swap ? html`<button type="button" class="link" data-do="swap">Swap it</button>` : html`<span></span>`}${main('Close')}</div>`, { act: { swap } });
+    <div class="acts">${swap ? html`<button type="button" class="link" data-do="swap">Get another</button>` : html`<span></span>`}${main('Close')}</div>`, { act: { swap } });
 }
 
 export function openCopy(store) {
   const el = open(html`
-    <h2>Make a copy</h2>
+    <h2>Save a copy</h2>
     <p class="note">Copy your book, then paste it into a note or a message to yourself.</p>
     <textarea readonly id="out" class="sr" tabindex="-1" aria-hidden="true">${JSON.stringify(store.book)}</textarea>
     <div class="acts"><button type="button" class="link" data-do="copy">Copy my book</button></div>
-    <h2>Put one back</h2>
+    <h2>Use a saved copy</h2>
     <textarea id="in" aria-label="Paste a copy here" placeholder="paste your copy here"></textarea>
-    <p class="note">This replaces the book on this device.</p>
-    <div class="acts"><button type="button" class="link" data-do="restore">Replace my book</button>${main('Close')}</div>`, {
+    <p class="note">It takes the place of the book on this phone or computer.</p>
+    <div class="acts"><button type="button" class="link" data-do="restore">Use this copy</button>${main('Close')}</div>`, {
     act: {
       async copy() {
         const out = $('#out', el);

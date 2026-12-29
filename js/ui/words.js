@@ -31,4 +31,6 @@ export const LINES = [
   'You can do boring things. That’s a superpower.', 'Stay as long as you like.', 'I brought snacks.', 'Everything counts.',
   'Proud of you already.', 'Ready when you are.',
 ];
+// On the very first page the animal explains the app, one thing at a time.
+export const FIRST_LINES = ['Tap a line when you’ve done it.', 'Nice! The dots let you change a line.'];
 export const DONE_LINES = ['That’s the whole page!', 'All of it. Look at you.', 'Every box! I’m telling everyone.', 'Done and done. Rest now.', 'A full page of kisses.'];

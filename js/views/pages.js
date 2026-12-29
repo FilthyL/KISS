@@ -2,7 +2,7 @@
 import * as m from '../model.js';
 import { wakeTime } from '../reminders.js';
 import { html, raw, monthName, niceTime, shortDate } from '../ui/dom.js';
-import { arrow, box, dots, half, kiss } from '../ui/ink.js';
+import { arrow, box, dots, half, kiss, loop } from '../ui/ink.js';
 import { animal, drawAnimal, title } from '../ui/animals.js';
 
 export function monthView(book, { month, now }) {
@@ -19,6 +19,7 @@ export function monthView(book, { month, now }) {
       <button class="turn" data-act="turn-month" data-by="-1" aria-label="The month before" ${month.slice(0, 7) <= book.started.slice(0, 7) && raw('disabled')}>${raw(arrow(-1))}</button>
       <span>${month.slice(0, 4)}</span>
       <button class="turn" data-act="turn-month" data-by="1" aria-label="The month after" ${current && raw('disabled')}>${raw(arrow(1))}</button>
+      <span class="note">x = a day you did it</span>
     </p>
   </header>
   <div class="ruled"><div class="log">
@@ -32,7 +33,7 @@ export function monthView(book, { month, now }) {
 export function stickersView(book, { now }) {
   const all = Object.entries(book.days).filter(([k, d]) => d.animal !== undefined && k <= now).sort(([a], [b]) => (a < b ? 1 : -1));
   return html`
-  <header class="head"><h1>Stickers</h1><p class="note">A new animal turns up every day you open the book. ${all.length} so far.</p></header>
+  <header class="head"><h1>Stickers</h1><p class="note">You get a new animal every day you open KISS. ${all.length} so far.</p></header>
   <div class="ruled wide"><div class="sheet">${all.map(([k, d]) => {
     const a = animal(d.animal);
     return html`<button data-act="sticker" data-key="${k}" style="--tilt:${a.tilt}deg" aria-label="${title(a)}, ${shortDate(k)}">${raw(drawAnimal(a, { happy: m.pageDone(book, k) }))}<span>${shortDate(k)}</span></button>`;
@@ -44,12 +45,12 @@ export const whenText = (r) => (r.every ? `every ${span(r.every)}, ${niceTime(r.
 
 export function remindersView(book, { permission, app }) {
   const ask = {
-    prompt: html`<p class="note">They can’t ring yet.</p><p><button class="link" data-act="allow">Let KISS send notifications</button></p>`,
+    prompt: html`<p class="note">Reminders are off.</p><p><button class="main" data-act="allow">Turn them on${raw(loop('allow'))}</button></p>`,
     denied: html`<p class="note">Notifications are blocked. Turn them on for KISS in your ${app ? 'phone’s app settings' : 'browser’s site settings'}.</p>`,
     none: html`<p class="note">This browser can’t show notifications. On an iPhone, add KISS to your home screen first.</p>`,
   }[permission];
   return html`
-  <header class="head"><h1>Reminders</h1><p class="note">Same time every day. They don’t look at your list, and they never mention what you missed.</p></header>
+  <header class="head"><h1>Reminders</h1><p class="note">Tap a box to turn one on or off. Tap the words to change it.</p></header>
   <div class="ruled margin">
     <ul>${book.reminders.map((r) => html`<li class="row ${r.on ? '' : 'off'}">
       <span class="boxes"><button class="tick" data-act="ring" data-id="${r.id}" aria-pressed="${String(r.on)}" aria-label="${r.text}">${raw(box(r.id))}${r.on && raw(kiss(r.id))}</button></span>
@@ -58,8 +59,8 @@ export function remindersView(book, { permission, app }) {
     <button class="write" style="width:100%" data-act="edit-reminder"><span class="plus" aria-hidden="true">+</span><span style="padding-left:12px;color:var(--print)">another reminder…</span></button>
     <div style="padding:var(--l) 18px 0 calc(var(--margin) + 12px)">
       ${ask}
-      ${!app && permission === 'granted' && html`<p class="note">In a browser these only ring while the book is open. The Android app rings them even when it’s closed.</p>`}
-      <p class="note">This book lives on this device only.</p>
+      ${!app && permission === 'granted' && html`<p class="note">Keep KISS open to get these. The Android app reminds you even when it’s closed.</p>`}
+      <p class="note">Only you can see your book.</p>
       <p><button class="link" data-act="copy">Back up my book</button></p>
     </div>
   </div>`;

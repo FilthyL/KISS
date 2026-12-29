@@ -56,7 +56,7 @@ svg { display: block; overflow: visible; }
 /* ---------- the book ---------- */
 .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding-top: var(--top); background: var(--paper); }
 .head { position: relative; padding: 14px 18px 16px; min-height: 168px; }
-.printed { display: flex; gap: 22px; font: 500 12px/20px var(--label); -webkit-text-stroke: 0; color: var(--print); }
+.printed { font: 500 12px/20px var(--label); -webkit-text-stroke: 0; color: var(--print); }
 .printed b { font: 20px/20px var(--hand); -webkit-text-stroke: .3px; color: var(--ink); padding: 0 6px; border-bottom: 1px solid var(--rule); }
 .head h1 { font-size: 44px; line-height: 52px; margin-top: 14px; }
 .sub { display: flex; align-items: center; gap: 4px; margin-left: -9px; color: var(--ink-2); font-size: 22px; }
@@ -93,9 +93,9 @@ svg { display: block; overflow: visible; }
 @keyframes strike { from { background-size: 0 1.6px; color: var(--ink); } }
 .more { width: 44px; height: var(--l); display: grid; place-items: center; color: var(--print); }
 
-.write { display: grid; grid-template-columns: var(--margin) minmax(0, 1fr); }
+.write { position: relative; display: grid; grid-template-columns: var(--margin) minmax(0, 1fr); }
 .write .plus { justify-self: end; width: 34px; margin-right: 7px; text-align: center; color: var(--print); }
-.write input { height: var(--l); width: 100%; padding: 0 12px; outline: 0; font-size: 24px; }
+.write input { height: var(--l); width: 100%; padding: 0 76px 0 12px; outline: 0; font-size: 24px; }
 input::placeholder { color: var(--print); opacity: .85; }
 .under { grid-column: 2; padding: 0 12px; display: flex; flex-wrap: wrap; column-gap: 20px; font-size: 20px; }
 .under .lead { width: 100%; color: var(--ink-2); }
@@ -160,10 +160,13 @@ dialog[open] { animation: slip .2s ease-out; }
 .acts { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 18px; }
 .acts button { height: var(--l); }
 .main { position: relative; color: var(--pen); padding: 0 16px; }
+.under .main { position: absolute; right: 6px; top: 0; height: var(--l); font-size: 22px; }
+.sub .note { margin-left: 14px; }
 .main .loop { position: absolute; inset: 4px 0 2px; width: 100%; height: calc(100% - 6px); }
 .portrait { text-align: center; }
 .portrait .animal { width: auto; height: calc(var(--l) * 6); margin: 0 auto; padding-top: 10px; }
 
+.toast button { color: var(--pen); text-decoration: underline; text-underline-offset: 4px; padding: 6px 4px; margin: -6px 0 -6px 12px; }
 .toast { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tabs) + var(--bottom) + 14px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 4px 18px; font-size: 20px; line-height: 32px; background: #fff7cf; box-shadow: 0 3px 12px rgba(31, 42, 77, .16); }
 
 /* ---------- a wide screen opens the book flat: today on the left ---------- */

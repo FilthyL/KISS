@@ -19,10 +19,12 @@ const timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2
 export const niceTime = (hhmm) => { const [h, m] = hhmm.split(':'); return timeFmt.format(new Date(2000, 0, 1, h, m)); };
 
 let timer = 0;
-export function toast(message) {
+// A sticky note at the bottom for a few seconds, with an Undo if there's a way back.
+export function toast(message, undo) {
   const el = $('#toast');
-  el.textContent = message;
+  el.innerHTML = html`${message}${undo && html`<button type="button">Undo</button>`}`;
+  if (undo) $('button', el).onclick = () => { undo(); el.hidden = true; };
   el.hidden = false;
   clearTimeout(timer);
-  timer = setTimeout(() => { el.hidden = true; }, 3600);
+  timer = setTimeout(() => { el.hidden = true; }, undo ? 7000 : 3600);
 }

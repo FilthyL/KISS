@@ -4,7 +4,7 @@ import * as m from '../model.js';
 import { html, raw, weekday, longDate } from '../ui/dom.js';
 import { arrow, box, dots, hash, kiss, loop, tally } from '../ui/ink.js';
 import { animal, drawAnimal, title } from '../ui/animals.js';
-import { DONE_LINES, LINES } from '../ui/words.js';
+import { DONE_LINES, FIRST_LINES, LINES } from '../ui/words.js';
 
 export const lineFor = (key, done, tap = 0) => { const list = done ? DONE_LINES : LINES; return list[(hash(key) + tap) % list.length]; };
 
@@ -28,10 +28,10 @@ export function todayView(book, { key, now, fresh, justToday, tap }) {
   const seed = book.days[key]?.animal, a = seed === undefined ? null : animal(seed);
   const have = new Set(habits.map((h) => h.name.toLowerCase()));
   const ideas = IDEAS.filter((i) => !have.has(i.name.toLowerCase())).slice(0, 5);
-  const d = m.dateOf(key), pad = (n) => String(n).padStart(2, '0');
+  const hint = key === book.started && isToday && !done && !tap && FIRST_LINES[Object.keys(book.days[key]?.done || {}).length];
   return html`
   <header class="head">
-    <p class="printed"><span>No. <b>${m.pageNumber(book, key)}</b></span><span>Date <b>${pad(d.getDate())} . ${pad(d.getMonth() + 1)} . ${pad(d.getFullYear() % 100)}</b></span></p>
+    <p class="printed">Page <b>${m.pageNumber(book, key)}</b></p>
     <h1>${weekday(key)}</h1>
     <p class="sub">
       <button class="turn" data-act="turn" data-by="-1" aria-label="The day before" ${key <= book.started && raw('disabled')}>${raw(arrow(-1))}</button>
@@ -41,12 +41,13 @@ export function todayView(book, { key, now, fresh, justToday, tap }) {
     ${a && html`<button class="stuck" data-act="poke" style="--tilt:${a.tilt}deg" aria-label="${title(a)}. Tap to hear something nice.">${raw(drawAnimal(a, { happy: done }))}</button>`}
   </header>
   <div class="ruled margin">
-    ${a && html`<p class="finale note">${a.name}: ${lineFor(key, done, tap)}</p>`}
+    ${a && html`<p class="finale note">${a.name}: ${hint || lineFor(key, done, tap)}</p>`}
     <ul>${habits.map((h) => row(book, key, h, fresh))}</ul>
     ${isToday && html`<form class="write" id="write">
       <span class="plus" aria-hidden="true">+</span>
-      <input name="name" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="write another…" aria-label="Add something to the list">
+      <input name="name" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="add something…" aria-label="Add something to the list">
       <div class="under" id="under" hidden>
+        <button type="submit" class="main">Add${raw(loop('Add'))}</button>
         <button type="button" class="pick" data-act="how-often" data-just="" aria-pressed="${String(!justToday)}">every day${!justToday && raw(loop('every'))}</button>
         <button type="button" class="pick" data-act="how-often" data-just="1" aria-pressed="${String(justToday)}">just today${justToday && raw(loop('just'))}</button>
         ${ideas.length > 0 && html`<span class="lead">or one of these:</span>${ideas.map((i) => html`<button type="button" class="link" data-act="idea" data-name="${i.name}">${i.name.toLowerCase()}</button>`)}`}
