@@ -60,7 +60,8 @@ async function scheduleNative(rings) {
   await LN.createChannel({ id: 'daily', name: 'Daily reminders', importance: 4, visibility: 0 });
   await LN.schedule({
     notifications: rings.map(({ id, hour, minute, title, body }) => ({
-      id, title, body, channelId: 'daily', smallIcon: 'ic_stat_kiss', iconColor: '#2546c8',
+      // Android only allows a white shape on one colour for the small icon, so the logo itself is the large one.
+      id, title, body, channelId: 'daily', smallIcon: 'ic_stat_kiss', iconColor: '#1f2a4d', largeIcon: 'logo',
       schedule: { on: { hour, minute, second: 0 }, allowWhileIdle: true },
     })),
   });

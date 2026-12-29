@@ -49,6 +49,8 @@ for (const f of [...globSync(`${res}/mipmap-*dpi/*.png`), ...globSync(`${res}/dr
 mkdirSync(`${res}/mipmap-xxxhdpi`, { recursive: true });
 copyFileSync('icons/android-foreground.png', `${res}/mipmap-xxxhdpi/ic_launcher_foreground.png`);
 copyFileSync('icons/ic_stat_kiss.xml', `${res}/drawable/ic_stat_kiss.xml`);
+mkdirSync(`${res}/drawable-nodpi`, { recursive: true });
+copyFileSync('icons/icon-192.png', `${res}/drawable-nodpi/logo.png`); // the picture on a reminder
 edit(`${res}/values/ic_launcher_background.xml`, [['#FFFFFF', '#FEFEFC']]);
 edit(`${res}/values/styles.xml`, [
   ['Theme.AppCompat.DayNight.NoActionBar', 'Theme.AppCompat.Light.NoActionBar'], // paper is white at night too
