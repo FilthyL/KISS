@@ -89,7 +89,7 @@ svg { display: block; overflow: visible; }
 .say .of { font-size: 18px; color: var(--ink-2); margin-left: 8px; }
 .say .note { display: block; }
 .done .name { color: var(--ink-2); background-size: 100% 1.6px; }
-.just-done .name { animation: strike .28s .24s ease-out backwards; }
+.just-done .name { animation: strike .28s .34s ease-out backwards; }
 @keyframes strike { from { background-size: 0 1.6px; color: var(--ink); } }
 .more { width: 44px; height: var(--l); display: grid; place-items: center; color: var(--print); }
 

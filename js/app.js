@@ -5,6 +5,7 @@ import { openStore } from './store.js';
 import * as rem from './reminders.js';
 import { $, html, niceTime, raw } from './ui/dom.js';
 import { loop } from './ui/ink.js';
+import { sounds } from './ui/sound.js';
 import { freshSeed } from './ui/animals.js';
 import { skyView, todayView } from './views/today.js';
 import { monthView, remindersView, stickersView } from './views/pages.js';
@@ -58,6 +59,7 @@ function goTo(key) { ui.key = key; ui.fresh = null; ui.tap = 0; draw(); if (!wid
 const wiggle = (cls) => { const s = $('.stuck'); s?.classList.remove('arrive', 'wiggle'); void s?.offsetWidth; s?.classList.add(cls); };
 
 // ---------- taps ----------
+const hear = (name) => { if (store.book.sound) sounds[name](); };
 const acts = {
   tick({ id, n }) {
     const h = store.book.habits.find((x) => x.id === id), was = m.countOn(store.book, ui.key, h), wasDone = m.pageDone(store.book, ui.key);
@@ -65,6 +67,7 @@ const acts = {
     // The words (and a tally's one box) add one, and start again once full.
     const next = n ? (+n === was ? was - 1 : +n) : was >= h.times ? 0 : was + 1;
     ui.fresh = { id, up: next > was };
+    hear(next < was ? 'undo' : next >= h.times ? 'xAndStrike' : h.times > 2 ? 'tally' : 'x');
     ui.tap = 0;
     if ($('#under') && !$('#write input').value) $('#under').hidden = true; // done writing, back to ticking
     store.change((b) => m.setCount(b, ui.key, id, next));
@@ -79,8 +82,9 @@ const acts = {
   'how-often'({ just }) { ui.justToday = !!just; draw(); $('#write input').focus(); },
   idea({ name }) { add(IDEAS.find((i) => i.name === name)); },
   sticker({ key }) { openSticker(store.book, key, key === now && (() => { meetAnimal(true); acts.sticker({ key }); })); },
-  ring({ id }) { store.change((b) => { const r = b.reminders.find((x) => x.id === id); return m.putReminder(b, { ...r, on: !r.on }); }); },
+  ring({ id }) { hear(store.book.reminders.find((x) => x.id === id).on ? 'undo' : 'x'); store.change((b) => { const r = b.reminders.find((x) => x.id === id); return m.putReminder(b, { ...r, on: !r.on }); }); },
   async allow() { ui.permission = await rem.askPermission(); draw(); rem.schedule(store.book.reminders, niceTime); },
+  sound() { store.change((b) => ({ ...b, sound: !b.sound })); hear('xAndStrike'); },
   copy: () => openCopy(store),
 };
 function add(h) { store.change((b) => m.addHabit(b, h, now, ui.justToday)); $('#write input').value = ''; }

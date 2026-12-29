@@ -6,6 +6,7 @@
 //              pages already written keep it. "Just today" is until tomorrow.
 //   days       one entry per page: { done: { habitId: count }, animal: seed }
 //   reminders  see reminders.js
+//   sound      whether the pen can be heard
 import { DAY_STARTS_AT, FIRST_HABITS, FIRST_REMINDERS, MAX_TIMES } from './config.js';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -35,7 +36,7 @@ export const makeReminder = (r) => {
   };
 };
 export const newBook = (day) => ({
-  v: 1, started: day, habits: FIRST_HABITS.map((h) => makeHabit(h, day)), days: {}, reminders: FIRST_REMINDERS.map(makeReminder),
+  v: 1, started: day, habits: FIRST_HABITS.map((h) => makeHabit(h, day)), days: {}, reminders: FIRST_REMINDERS.map(makeReminder), sound: true,
 });
 
 // Reads anything that claims to be a book (storage, a pasted copy) and
@@ -52,7 +53,7 @@ export function normalize(raw) {
     days[key] = { done, ...(Number.isInteger(d.animal) ? { animal: d.animal } : {}) };
   }
   const reminders = Array.isArray(raw.reminders) ? raw.reminders.filter((r) => r && text(r.text, 80)).map(makeReminder) : FIRST_REMINDERS.map(makeReminder);
-  return { v: 1, started: raw.started, habits, days, reminders };
+  return { v: 1, started: raw.started, habits, days, reminders, sound: raw.sound !== false };
 }
 
 // ---------- reading a page ----------

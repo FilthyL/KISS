@@ -24,6 +24,8 @@
 
 **The sun and the moon.** A little one crosses the top of your page as the day goes by.
 
+**The sound of a pen.** Cross something off and you hear it. You can turn it off under Reminders.
+
 **Gentle reminders.** Time to drink some water, time to go to sleep. You pick when. They never bring up what you missed.
 
 **Your month at a glance.** A row of x's for each habit. No scores and no streaks to lose.
@@ -58,6 +60,7 @@ npm test
 | The animals. Add one to `KINDS`, then open `test/zoo.html` to see them all | `js/ui/animals.js` |
 | Costumes, and what fits in whose paws | `js/ui/costumes.js`, `js/ui/props.js` |
 | The sun and moon | `js/ui/sky.js` |
+| The pen's sound | `js/ui/sound.js` |
 | The rules: habits, days, months | `js/model.js` |
 | When reminders ring | `js/reminders.js` |
 | The pages, and the slips that pop up | `js/views/` |

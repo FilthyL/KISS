@@ -60,6 +60,7 @@ export function remindersView(book, { permission, app }) {
     <div style="padding:var(--l) 18px 0 calc(var(--margin) + 12px)">
       ${ask}
       ${!app && permission === 'granted' && html`<p class="note">Keep KISS open to get these. The Android app reminds you even when it’s closed.</p>`}
+      <p><button class="link" data-act="sound">Turn pen sounds ${book.sound ? 'off' : 'on'}</button></p>
       <p class="note">Only you can see your book.</p>
       <p><button class="link" data-act="copy">Back up my book</button></p>
     </div>
