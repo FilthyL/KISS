@@ -1,0 +1,22 @@
+{
+  "name": "kiss",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keep it simple, stupid. A paper-and-pen page for the few things worth doing every day.",
+  "homepage": "https://filthyl.github.io/KISS-/",
+  "repository": "github:FilthyL/KISS-",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "serve": "python3 -m http.server 8080",
+    "android": "node tools/android.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/cli": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/local-notifications": "9.0.1"
+  }
+}

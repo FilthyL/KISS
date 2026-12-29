@@ -1,0 +1,5 @@
+<!-- The status bar icon for reminders: Android wants a plain white shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="32" android:viewportHeight="32">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M7.5 8Q16 7.3 24.8 7.8Q25.4 16 25 24.8Q16.5 25.4 8 25Q7.4 17 7.9 6.8"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.6" android:strokeLineCap="round" android:pathData="M6 5C11 11.5 19 21 27.5 28.5M28.5 3C21 11 12 21 4 29"/>
+</vector>

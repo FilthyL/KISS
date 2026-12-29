@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.filthyl.kiss",
+  "appName": "KISS",
+  "webDir": "_site",
+  "backgroundColor": "#fefefc",
+  "plugins": {
+    "SystemBars": { "style": "LIGHT", "initialViewportFitValueHint": "cover" }
+  }
+}
