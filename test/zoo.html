@@ -2,9 +2,9 @@
 <!-- Not part of the app: real seeds, four of every kind, for checking drawings by eye. -->
 <style>body{margin:12px;font:12px system-ui}main{display:flex;flex-wrap:wrap}figure{margin:2px;width:178px;text-align:center}svg{width:178px}</style><main></main>
 <script type="module">
-import { animal, drawAnimal, KIND_NAMES, title } from '../js/ui/animals.js';
+import { animal, drawAnimal, KIND_NAMES } from '../js/ui/animals.js';
 const from = Number(new URLSearchParams(location.search).get('from')) || 0; // zoo.html?from=500 for other seeds
 let out = '';
-for (const kind of KIND_NAMES) for (let seed = from, shown = 0; shown < 4; seed++) { const a = animal(seed); if (a.kind === kind) { out += `<figure>${drawAnimal(a, { happy: shown === 3 })}${title(a)}</figure>`; shown++; } }
+for (const kind of KIND_NAMES) for (let seed = from, shown = 0; shown < 4; seed++) { const a = animal(seed); if (a.kind === kind) { out += `<figure>${drawAnimal(a, { happy: shown === 3 })}${a.name}</figure>`; shown++; } }
 document.querySelector('main').innerHTML = out;
 </script>

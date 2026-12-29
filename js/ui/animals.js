@@ -233,6 +233,7 @@ export function animal(seed) {
   if (hold && HOLDS[hold].paws.length === 2) neck = null; // half hidden, it only looks like a collar
   return { seed, kind, coat, hat, neck, hold, neckColor: pick(NECK_COLORS), mood: pick(['open', 'open', 'happy', 'wink']), tongue: R() < 0.18, tilt: n1((R() - 0.5) * 12), name: pick(NAMES[kind]) };
 }
+// Only read aloud by screen readers, for people who can't see the drawing.
 export const title = (a) => `${a.name} the ${a.kind}`;
 
 export function drawAnimal(a, { happy = false, cls = 'animal' } = {}) {

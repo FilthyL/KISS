@@ -4,7 +4,7 @@ import { MAX_TIMES } from '../config.js';
 import * as m from '../model.js';
 import { $, html, raw, longDate, toast } from '../ui/dom.js';
 import { loop } from '../ui/ink.js';
-import { animal, drawAnimal, title } from '../ui/animals.js';
+import { animal, drawAnimal } from '../ui/animals.js';
 
 const slip = () => $('#slip');
 export const closeSlip = () => { if (slip().open) slip().close(); };
@@ -92,7 +92,7 @@ export function openReminder(store, id) {
 
 export function openSticker(book, key, swap) {
   const a = animal(book.days[key].animal);
-  open(html`<div class="portrait">${raw(drawAnimal(a, { happy: true }))}<h2>${title(a)}</h2><p class="note">${longDate(key)}</p></div>
+  open(html`<div class="portrait">${raw(drawAnimal(a, { happy: true }))}<h2>${a.name}</h2><p class="note">${longDate(key)}</p></div>
     <div class="acts">${swap ? html`<button type="button" class="link" data-do="swap">Swap it</button>` : html`<span></span>`}${main('Close')}</div>`, { act: { swap } });
 }
 
