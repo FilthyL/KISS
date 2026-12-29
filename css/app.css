@@ -184,7 +184,7 @@ dialog[open] { animation: slip .2s ease-out; }
   .toast { bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
-@media (max-width: 350px) {
+@media (max-width: 385px) {
   .head h1 { font-size: 36px; }
   .stuck { width: 116px; top: 36px; }
   .tabs { padding-left: 2px; padding-right: 2px; }
