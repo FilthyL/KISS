@@ -110,7 +110,6 @@ input::placeholder { color: var(--print); opacity: .85; }
 .stuck.wiggle { animation: wiggle .5s ease-in-out; }
 @keyframes stick { from { opacity: 0; transform: translate(14px, -26px) rotate(calc(var(--tilt) + 14deg)) scale(1.25); } }
 @keyframes wiggle { 25% { transform: rotate(calc(var(--tilt) - 7deg)); } 60% { transform: rotate(calc(var(--tilt) + 6deg)); } }
-.says { padding-right: 150px; }
 .sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0 8px; }
 .sheet button { display: block; width: 100%; height: calc(var(--l) * 4); text-align: center; }
 .sheet .animal { width: auto; height: calc(var(--l) * 3); margin: 0 auto; transform: rotate(var(--tilt)); }
@@ -130,7 +129,6 @@ input::placeholder { color: var(--print); opacity: .85; }
 .numbers { font: 500 10px/1 var(--label); -webkit-text-stroke: 0; color: var(--print); }
 
 /* ---------- reminders ---------- */
-.row .when { padding-right: 16px; color: var(--ink-2); font-size: 20px; }
 .off .say { color: var(--ink-2); }
 
 /* ---------- tabs ---------- */

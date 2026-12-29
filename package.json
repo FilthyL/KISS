@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "description": "Keep it simple, stupid. A paper-and-pen page for the few things worth doing every day.",
-  "homepage": "https://filthyl.github.io/KISS-/",
-  "repository": "github:FilthyL/KISS-",
+  "homepage": "https://filthyl.github.io/KISS/",
+  "repository": "github:FilthyL/KISS",
   "license": "MIT",
   "scripts": {
     "test": "node --test \"test/*.test.js\"",

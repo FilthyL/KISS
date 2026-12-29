@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="https://filthyl.github.io/KISS-/"><b>Open the web app</b></a> ·
-  <a href="https://github.com/FilthyL/KISS-/releases/download/android/kiss.apk"><b>Download for Android</b></a>
+  <a href="https://filthyl.github.io/KISS/"><b>Open the web app</b></a> ·
+  <a href="https://github.com/FilthyL/KISS/releases/download/android/kiss.apk"><b>Download for Android</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/FilthyL/KISS-/actions/workflows/pages.yml"><img alt="Website" src="https://github.com/FilthyL/KISS-/actions/workflows/pages.yml/badge.svg"></a>
-  <a href="https://github.com/FilthyL/KISS-/actions/workflows/android.yml"><img alt="Android app" src="https://github.com/FilthyL/KISS-/actions/workflows/android.yml/badge.svg"></a>
+  <a href="https://github.com/FilthyL/KISS/actions/workflows/pages.yml"><img alt="Website" src="https://github.com/FilthyL/KISS/actions/workflows/pages.yml/badge.svg"></a>
+  <a href="https://github.com/FilthyL/KISS/actions/workflows/android.yml"><img alt="Android app" src="https://github.com/FilthyL/KISS/actions/workflows/android.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2546c8"></a>
 </p>
 
@@ -25,7 +25,7 @@
 ## What's in it
 
 - **Today.** Tap a line to put an x on it. Things you do twice get two boxes, and things you do more often get tally marks. Write on the next empty line to add something, every day or just for today. The dots on the right change a line.
-- **An animal, every day.** A new one is stuck to the page each morning, drawn from scratch: 17 kinds with their own coats, hats, scarves and things to hold. It says something nice. It gets happier when the page is full.
+- **An animal, every day.** A new one is stuck to the page each morning, drawn from scratch: 18 kinds with their own coats, hats, scarves and things to hold. It says something nice. It gets happier when the page is full.
 - **Month.** A row of x's for each habit. No streaks to break and no score.
 - **Reminders.** Bedtime (with when you'll be up), water through the day, and whatever else you add. They ring at the same time every day and never look at your list, so they can't nag about what you missed.
 - **The page turns at 4 am**, so brushing your teeth after midnight still counts for the day you're finishing.
@@ -36,8 +36,8 @@
 
 | Where | How |
 | --- | --- |
-| **Android** | Download [kiss.apk](https://github.com/FilthyL/KISS-/releases/download/android/kiss.apk) on your phone and open it. Android asks once to allow installs from your browser. Reminders ring even when the app is closed. |
-| **Any browser** | Open [filthyl.github.io/KISS-](https://filthyl.github.io/KISS-/) and choose *Install app* or *Add to Home Screen*. It works offline, but reminders only ring while it's open. |
+| **Android** | Download [kiss.apk](https://github.com/FilthyL/KISS/releases/download/android/kiss.apk) on your phone and open it. Android asks once to allow installs from your browser. Reminders ring even when the app is closed. |
+| **Any browser** | Open [filthyl.github.io/KISS](https://filthyl.github.io/KISS/) and choose *Install app* or *Add to Home Screen*. It works offline, but reminders only ring while it's open. |
 
 ## Private
 
