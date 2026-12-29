@@ -99,23 +99,23 @@ export function openSticker(book, key, swap) {
 export function openCopy(store) {
   const el = open(html`
     <h2>Make a copy</h2>
-    <p class="note">This is your whole book as text. Keep it somewhere safe.</p>
-    <textarea readonly id="out" aria-label="Your book as text">${JSON.stringify(store.book)}</textarea>
-    <div class="acts"><span></span><button type="button" class="link" data-do="copy">Copy it</button></div>
+    <p class="note">Copy your book, then paste it into a note or a message to yourself.</p>
+    <textarea readonly id="out" class="sr" tabindex="-1" aria-hidden="true">${JSON.stringify(store.book)}</textarea>
+    <div class="acts"><button type="button" class="link" data-do="copy">Copy my book</button></div>
     <h2>Put one back</h2>
-    <textarea id="in" aria-label="Paste a copy here" placeholder="paste a copy here"></textarea>
+    <textarea id="in" aria-label="Paste a copy here" placeholder="paste your copy here"></textarea>
     <p class="note">This replaces the book on this device.</p>
     <div class="acts"><button type="button" class="link" data-do="restore">Replace my book</button>${main('Close')}</div>`, {
     act: {
       async copy() {
         const out = $('#out', el);
         try { await navigator.clipboard.writeText(out.value); } catch { out.select(); document.execCommand('copy'); }
-        toast('Copied.');
+        toast('Copied. Now paste it somewhere safe.');
       },
       restore() {
         let next = null;
         try { next = m.normalize(JSON.parse($('#in', el).value)); } catch { /* not JSON: handled below */ }
-        if (!next) return toast('That isn’t a copy of a KISS book.');
+        if (!next) return toast('That doesn’t look like a copy of your book.');
         store.change(() => next);
         closeSlip();
         toast('Your book is back.');

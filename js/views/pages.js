@@ -60,7 +60,7 @@ export function remindersView(book, { permission, app }) {
       ${ask}
       ${!app && permission === 'granted' && html`<p class="note">In a browser these only ring while the book is open. The Android app rings them even when it’s closed.</p>`}
       <p class="note">This book lives on this device only.</p>
-      <p><button class="link" data-act="copy">Make a copy, or put one back</button></p>
+      <p><button class="link" data-act="copy">Back up my book</button></p>
     </div>
   </div>`;
 }

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { NAMES } from '../js/ui/words.js';
 import { animal, drawAnimal, freshSeed, KIND_NAMES } from '../js/ui/animals.js';
 
 test('the same seed is always the same animal', () => {
@@ -30,6 +31,13 @@ test('eyes agree, eyes stay uncovered and held things are gripped', () => {
     if (a.kind === 'frog') assert.ok([null, 'leaf', 'orange'].includes(a.hat), `seed ${s}: a frog's hat would cover its eyes`);
     if (a.hold === 'balloon') assert.ok(!['elephant', 'koala', 'axolotl', 'mouse', 'hedgehog'].includes(a.kind));
   }
+});
+
+test('no two kinds share a name, and names are only words', () => {
+  assert.deepEqual(Object.keys(NAMES).sort(), [...KIND_NAMES].sort());
+  const all = Object.values(NAMES).flat();
+  assert.equal(new Set(all).size, all.length);
+  for (const n of all) assert.match(n, /^[A-Z][A-Za-z ]+$/);
 });
 
 test('no kind repeats within eight days', () => {

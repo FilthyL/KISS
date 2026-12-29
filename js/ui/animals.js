@@ -191,7 +191,15 @@ const HATS = {
 };
 const orange = (s) => { s.put(s.oval(100, 30, 15, 13), C.orange); s.put('M100 18C104 8 114 6 120 9C117 17 109 20 100 18Z', C.leaf, { line: 2.4 }); };
 const NECKS = {
-  scarf(s, c, hugging) { s.put('M66 124Q100 142 134 124L136 136Q100 154 64 136Z', c); if (hugging) return; s.put('M116 138L128 134L134 162L120 165Z', c); s.pen('M121 156L133 153', { line: 2.2 }); },
+  scarf(s, c) {
+    // the hanging end first, with stripes and a fringe, then the thick wrap and its knot
+    s.pen('M116 168v7M122 168v7M128 167v7', { line: 2.6, edge: true });
+    s.put('M111 138L128 136L132 167Q122 171 113 169Z', c);
+    s.pen('M114 157L130 155M114 162L131 160', { line: 2.6, color: WHITE });
+    s.put('M64 121C58 126 59 138 67 141Q100 155 133 141C141 138 142 126 136 121Q100 138 64 121Z', c);
+    s.pen('M76 133L73 142M88 137L86 147', { line: 2.6, color: WHITE });
+    s.put(s.oval(119, 141, 9.5, 9), c);
+  },
   bowtie(s, c) { s.put('M100 134L82 125Q78 134 82 144L100 136L118 144Q122 134 118 125Z', c); s.put(s.oval(100, 135, 5, 5), c, { line: 2.4 }); },
   bandana(s, c) { s.put('M66 125Q100 140 134 125L132 133Q118 138 100 158Q82 138 68 133Z', c); s.dab(s.oval(88, 139, 2.4, 2.4), WHITE); s.dab(s.oval(100, 145, 2.4, 2.4), WHITE); s.dab(s.oval(112, 139, 2.4, 2.4), WHITE); },
 };
@@ -219,10 +227,11 @@ export function animal(seed) {
   const pick = (list) => list[Math.floor(R() * list.length)];
   const kind = pick(KIND_NAMES), coat = pick(KINDS[kind].coats);
   const hat = R() < 0.62 ? (KINDS[kind].fruit && R() < 0.6 ? 'orange' : pick(KINDS[kind].hats || Object.keys(HATS))) : null;
-  const neck = R() < 0.5 ? pick(Object.keys(NECKS)) : null;
+  let neck = R() < 0.5 ? pick(Object.keys(NECKS)) : null;
   let hold = R() < 0.72 ? pick(Object.keys(HOLDS)) : null;
   if (hold === 'balloon' && ['elephant', 'koala', 'axolotl', 'mouse', 'hedgehog'].includes(kind)) hold = 'heart'; // no room beside the head
-  return { seed, kind, coat, hat, neck, hold, neckColor: pick(NECK_COLORS), mood: pick(['open', 'open', 'happy', 'wink']), tongue: R() < 0.18, tilt: n1((R() - 0.5) * 12), name: pick(NAMES) };
+  if (hold && HOLDS[hold].paws.length === 2) neck = null; // half hidden, it only looks like a collar
+  return { seed, kind, coat, hat, neck, hold, neckColor: pick(NECK_COLORS), mood: pick(['open', 'open', 'happy', 'wink']), tongue: R() < 0.18, tilt: n1((R() - 0.5) * 12), name: pick(NAMES[kind]) };
 }
 export const title = (a) => `${a.name} the ${a.kind}`;
 
@@ -252,7 +261,7 @@ export function drawAnimal(a, { happy = false, cls = 'animal' } = {}) {
     if (paws.length) arm('M75 146C66 148 58 152 51 157', 51, 157);
     else if (k.wings) s.put(wing, armColor); else arm(rest, 58, 168);
   }
-  if (a.neck) NECKS[a.neck](s, a.neckColor, paws.length === 2); // no loose end behind a hugged thing
+  if (a.neck) NECKS[a.neck](s, a.neckColor);
   // head
   if (!(k.tuft && a.hat)) k.ears?.(s, c, R);
   s.put(s.oval(100, 84, 51 * wide, 43, 0.045, 0.012), main);

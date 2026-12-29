@@ -34,7 +34,7 @@ button { cursor: pointer; text-align: inherit; touch-action: manipulation; }
 ::selection { background: #d6e6fb; }
 [hidden] { display: none !important; }
 svg { display: block; overflow: visible; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr, .slip .sr { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- pen marks ---------- */
 .box path, .kiss path, .tally path, .loop path, .arrow path, .dots path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
@@ -153,7 +153,7 @@ dialog[open] { animation: slip .2s ease-out; }
 .slip input { width: 100%; height: var(--l); }
 .slip input:focus { outline: 0; box-shadow: inset 0 -2px var(--pen); }
 .slip input[type=time] { width: auto; -webkit-appearance: none; appearance: none; }
-.slip textarea { display: block; width: 100%; height: calc(var(--l) * 3); border: 1px solid var(--rule); border-radius: 0; background: var(--paper); color: var(--ink-2); font: 13px/20px ui-monospace, monospace; -webkit-text-stroke: 0; padding: 8px; resize: none; }
+.slip textarea { display: block; width: 100%; height: calc(var(--l) * 3); border: 1px solid var(--rule); border-radius: 0; background: var(--paper); color: var(--ink-2); font: 18px/24px var(--hand); padding: 8px; resize: none; }
 .step { display: inline-flex; align-items: center; }
 .step button { width: 44px; height: var(--l); text-align: center; color: var(--pen); font-size: 28px; }
 .step output { min-width: 34px; text-align: center; }

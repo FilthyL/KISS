@@ -1,8 +1,26 @@
-// What the animals are called and what they say. Kind, short, never a telling-off.
-export const NAMES = ['Biscuit', 'Mochi', 'Pickle', 'Button', 'Waffles', 'Noodle', 'Pudding', 'Olive', 'Toast', 'Bean', 'Peanut', 'Dumpling',
-  'Marbles', 'Clementine', 'Sprout', 'Truffle', 'Gus', 'Pip', 'Mango', 'Nori', 'Crumpet', 'Barnaby', 'Fig', 'Maple', 'Doodle', 'Tofu',
-  'Radish', 'Juniper', 'Socks', 'Custard', 'Miso', 'Chestnut', 'Basil', 'Poppy', 'Moss', 'Udon', 'Plum', 'Bramble', 'Kiwi', 'Percy'];
+// What each animal can be called. No name is used twice.
+export const NAMES = {
+  cat: ['Mittens', 'Whiskers', 'Luna', 'Smokey', 'Tabby', 'Cleo', 'Pepper', 'Oliver'],
+  dog: ['Buddy', 'Rosie', 'Cooper', 'Scout', 'Daisy', 'Rusty', 'Bella', 'Biscuit'],
+  bear: ['Bruno', 'Honey', 'Theodore', 'Hazel', 'Bramwell', 'Cocoa', 'Winston', 'Maple'],
+  panda: ['Bao', 'Mei', 'Bamboo', 'Domino', 'Ping', 'Oreo', 'Lulu', 'Pebble'],
+  bunny: ['Clover', 'Thumper', 'Flopsy', 'Willow', 'Snowdrop', 'Hopscotch', 'Binky', 'Primrose'],
+  fox: ['Ember', 'Rowan', 'Copper', 'Saffron', 'Robin', 'Autumn', 'Felix', 'Marigold'],
+  frog: ['Lily', 'Hopper', 'Puddle', 'Kermie', 'Fern', 'Ribbert', 'Dewey', 'Mossy'],
+  penguin: ['Pippa', 'Waddles', 'Igloo', 'Frosty', 'Skipper', 'Tux', 'Percy', 'Flurry'],
+  duck: ['Quackers', 'Sunny', 'Dot', 'Bubbles', 'Splash', 'Sir Quacks', 'Daffodil', 'Puddles'],
+  pig: ['Truffles', 'Rosy', 'Hamlet', 'Penelope', 'Wilbert', 'Petunia', 'Snuffles', 'Peaches'],
+  mouse: ['Nibbles', 'Crumb', 'Cheddar', 'Squeak', 'Tilly', 'Pip', 'Thimble', 'Matilda'],
+  koala: ['Sydney', 'Gumdrop', 'Eucy', 'Matey', 'Snoozy', 'Banksia', 'Joey', 'Kylie'],
+  owl: ['Hoot', 'Archie', 'Professor Plume', 'Twilight', 'Olive', 'Barnaby', 'Athena', 'Feathers'],
+  hedgehog: ['Prickles', 'Conker', 'Thistle', 'Spike', 'Bristle', 'Henrietta', 'Nettle', 'Pincushion'],
+  axolotl: ['Coral', 'Wriggles', 'Bubblegum', 'Axel', 'Lotte', 'Marina', 'Finn', 'Sherbet'],
+  capybara: ['Clementine', 'Pancho', 'Mellow', 'Yuzu', 'Marmalade', 'Carlos', 'Zen', 'Tangerine'],
+  cow: ['Buttercup', 'Clarabelle', 'Moolissa', 'Bluebell', 'Bessie', 'Pudding', 'Milky', 'Gertie'],
+  elephant: ['Peanut', 'Nellie', 'Trunky', 'Violet', 'Elmo', 'Tallulah', 'Humphrey', 'Pearl'],
+};
 
+// What they say. Kind, short, never a telling-off.
 export const LINES = [
   'I came all this way to say hi.', 'You look nice today.', 'One thing at a time.', 'Small steps. I have small legs.',
   'I believe in you a lot.', 'Bed first. Then the world.', 'We could just start.', 'I saved you a seat.',

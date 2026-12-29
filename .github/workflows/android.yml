@@ -81,11 +81,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cat > notes.md <<NOTES
-          Built from \`${GITHUB_SHA::7}\`.
+          The latest version of KISS.
 
-          **Install:** download \`kiss.apk\` below on your phone and open it. Android asks once to allow installs from your browser.
+          **To install:** tap \`kiss.apk\` below on your phone and open it. Your phone will ask if that's okay the first time.
 
-          **Update:** install the new one over the old one, then open it once so the reminders are set again. Your book stays.
+          **To update:** do the same again, then open KISS once. Your book stays as it was.
           NOTES
           gh release view android >/dev/null 2>&1 || gh release create android --target "$GITHUB_SHA" --title "KISS for Android" --notes-file notes.md
           gh release upload android kiss.apk --clobber
