@@ -6,7 +6,7 @@ import * as rem from './reminders.js';
 import { $, html, niceTime, raw } from './ui/dom.js';
 import { loop } from './ui/ink.js';
 import { freshSeed } from './ui/animals.js';
-import { todayView } from './views/today.js';
+import { skyView, todayView } from './views/today.js';
 import { monthView, remindersView, stickersView } from './views/pages.js';
 import { closeSlip, openCopy, openHabit, openReminder, openSticker } from './views/slips.js';
 
@@ -112,6 +112,8 @@ store.subscribe(() => { draw(); ringAgain(); });
 async function wake() {
   const day = m.today();
   if (day !== now) { now = day; closeSlip(); ui.month = day; ui.key = day; ui.justToday = false; meetAnimal(); draw(); wiggle('arrive'); scrollTo(0, 0); }
+  const s = $('#sky');
+  if (s) s.outerHTML = skyView(new Date());
   const p = await rem.permission();
   if (p !== ui.permission) { ui.permission = p; lastRings = ''; draw(); ringAgain(); }
 }

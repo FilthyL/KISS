@@ -3,10 +3,10 @@ export const NAMES = {
   cat: ['Mittens', 'Whiskers', 'Luna', 'Smokey', 'Tabby', 'Cleo', 'Pepper', 'Oliver'],
   dog: ['Buddy', 'Rosie', 'Cooper', 'Scout', 'Daisy', 'Rusty', 'Bella', 'Biscuit'],
   bear: ['Bruno', 'Honey', 'Theodore', 'Hazel', 'Bramwell', 'Cocoa', 'Winston', 'Maple'],
-  panda: ['Bao', 'Mei', 'Bamboo', 'Domino', 'Ping', 'Oreo', 'Lulu', 'Pebble'],
+  panda: ['Bao', 'Mei', 'Bamboo', 'Domino', 'Ping', 'Inky', 'Lulu', 'Pebble'],
   bunny: ['Clover', 'Thumper', 'Flopsy', 'Willow', 'Snowdrop', 'Hopscotch', 'Binky', 'Primrose'],
   fox: ['Ember', 'Rowan', 'Copper', 'Saffron', 'Robin', 'Autumn', 'Felix', 'Marigold'],
-  frog: ['Lily', 'Hopper', 'Puddle', 'Kermie', 'Fern', 'Ribbert', 'Dewey', 'Mossy'],
+  frog: ['Lily', 'Hopper', 'Puddle', 'Kelpie', 'Fern', 'Ribbert', 'Dewey', 'Mossy'],
   penguin: ['Pippa', 'Waddles', 'Igloo', 'Frosty', 'Skipper', 'Tux', 'Percy', 'Flurry'],
   duck: ['Quackers', 'Sunny', 'Dot', 'Bubbles', 'Splash', 'Sir Quacks', 'Daffodil', 'Puddles'],
   pig: ['Truffles', 'Rosy', 'Hamlet', 'Penelope', 'Wilbert', 'Petunia', 'Snuffles', 'Peaches'],
@@ -17,7 +17,7 @@ export const NAMES = {
   axolotl: ['Coral', 'Wriggles', 'Bubblegum', 'Axel', 'Lotte', 'Marina', 'Finn', 'Sherbet'],
   capybara: ['Clementine', 'Pancho', 'Mellow', 'Yuzu', 'Marmalade', 'Carlos', 'Zen', 'Tangerine'],
   cow: ['Buttercup', 'Clarabelle', 'Moolissa', 'Bluebell', 'Bessie', 'Pudding', 'Milky', 'Gertie'],
-  elephant: ['Peanut', 'Nellie', 'Trunky', 'Violet', 'Elmo', 'Tallulah', 'Humphrey', 'Pearl'],
+  elephant: ['Peanut', 'Nellie', 'Trunky', 'Violet', 'Edwin', 'Tallulah', 'Humphrey', 'Pearl'],
 };
 
 // What they say. Kind, short, never a telling-off.

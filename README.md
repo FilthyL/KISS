@@ -20,7 +20,9 @@
 
 **A fresh page every day.** It already has the basics on it. Write on the empty line to add your own, for every day or just for today.
 
-**A new animal friend every morning.** Stuck to the page to say something nice. When you finish everything, it's delighted. You keep them all.
+**A new animal friend every morning.** Stuck to the page to say something nice, sometimes dressed as a pirate, a chef or a bee. When you finish everything, it's delighted. You keep them all.
+
+**The sun and the moon.** A little one crosses the top of your page as the day goes by.
 
 **Gentle reminders.** Time to drink some water, time to go to sleep. You pick when. They never bring up what you missed.
 
@@ -54,6 +56,8 @@ npm test
 | The starting list, ideas and reminders, or when the day turns | `js/config.js` |
 | What the animals say and what they're called | `js/ui/words.js` |
 | The animals. Add one to `KINDS`, then open `test/zoo.html` to see them all | `js/ui/animals.js` |
+| Costumes, and what fits in whose paws | `js/ui/costumes.js`, `js/ui/props.js` |
+| The sun and moon | `js/ui/sky.js` |
 | The rules: habits, days, months | `js/model.js` |
 | When reminders ring | `js/reminders.js` |
 | The pages, and the slips that pop up | `js/views/` |

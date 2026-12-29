@@ -4,6 +4,7 @@ import * as m from '../model.js';
 import { html, raw, weekday, longDate } from '../ui/dom.js';
 import { arrow, box, dots, hash, kiss, loop, tally } from '../ui/ink.js';
 import { animal, drawAnimal, title } from '../ui/animals.js';
+import { sky } from '../ui/sky.js';
 import { DONE_LINES, FIRST_LINES, LINES } from '../ui/words.js';
 
 export const lineFor = (key, done, tap = 0) => { const list = done ? DONE_LINES : LINES; return list[(hash(key) + tap) % list.length]; };
@@ -23,6 +24,8 @@ function row(book, key, h, fresh) {
     <button class="more" data-act="edit-habit" data-id="${h.id}" aria-label="Change ${h.name}">${raw(dots())}</button></li>`;
 }
 
+export const skyView = (date) => { const k = sky(date); return html`<div class="sky" id="sky" data-look="${k.look}" role="img" aria-label="${k.label}" style="${k.style}">${raw(k.svg)}</div>`; };
+
 export function todayView(book, { key, now, fresh, justToday, tap }) {
   const habits = m.habitsOn(book, key), done = m.pageDone(book, key), isToday = key === now;
   const seed = book.days[key]?.animal, a = seed === undefined ? null : animal(seed);
@@ -38,6 +41,7 @@ export function todayView(book, { key, now, fresh, justToday, tap }) {
       <span>${longDate(key)}</span>
       <button class="turn" data-act="turn" data-by="1" aria-label="The day after" ${isToday && raw('disabled')}>${raw(arrow(1))}</button>
     </p>
+    ${isToday && skyView(new Date())}
     ${a && html`<button class="stuck" data-act="poke" style="--tilt:${a.tilt}deg" aria-label="${title(a)}. Tap to hear something nice.">${raw(drawAnimal(a, { happy: done }))}</button>`}
   </header>
   <div class="ruled margin">

@@ -1,5 +1,5 @@
-// The animal generator. A seed picks a kind, a coat, a hat, something for the
-// neck and something to hold, then draws the lot in pen and marker as a die-cut
+// The animal generator. A seed picks a kind and a coat, then either a costume or
+// a hat and something for the neck, and something to hold, then draws the lot in pen and marker as a die-cut
 // sticker. Same seed, same animal, forever.
 //
 // Everything is drawn front-on on a 200×220 sheet, centred on x = 100. Shapes
@@ -10,18 +10,20 @@
 //   - one light, from the top left: both eyes get their glint on that side,
 //     never mirrored (mirrored glints look cross-eyed)
 //   - a held thing goes in front of the arm and behind the paw, and the paw is
-//     always on it: see HOLDS
+//     always on it: see props.js
+//   - hats wrap the head: the edge curves with it and sits below the top of it
+//   - where two colours meet there's a line, and nothing is worn twice (no
+//     second tail, no fringe poking out from under a hat)
+//   - whatever is worn or held stands out from the fur
 //   - nothing covers an eye, and mouths stay above the chin (y = 124)
 import { rng, hash, through, n1 } from './ink.js';
+import { apart, C, INK, WHITE } from './palette.js';
+import { COSTUMES } from './costumes.js';
+import { PROPS, PROP_COLOR, propsFor } from './props.js';
 import { NAMES } from './words.js';
 
-const INK = '#23305a';
-const WHITE = '#fffefb';
-const C = { cream: '#fbe8c6', orange: '#f6b26b', brown: '#c8976a', cocoa: '#a5795a', grey: '#c6ccd6', slate: '#8f9bb0', dark: '#4d5673', pink: '#f9c3cb', rose: '#f29aa8',
-  green: '#a9d59a', leaf: '#7fbf7a', yellow: '#fbdc74', blue: '#a8d3f0', sky: '#6fb1e4', red: '#ee7c6d', lilac: '#cdb9ea', sand: '#e6cda4' };
-
 // ---------- drawing ----------
-function sheet(R) {
+export function sheet(R) {
   const parts = [], edges = [];
   const path = (d, a) => `<path d="${d}" ${a}/>`;
   const both = (s, mirror) => (mirror ? s + `<g transform="matrix(-1 0 0 1 200 0)">${s}</g>` : s);
@@ -47,11 +49,11 @@ function sheet(R) {
       }
       return through(pts, true);
     },
-    svg(cls) {
+    svg(cls, box = '-6 -8 212 234', rim = 16) {
       const e = edges.join('');
-      return `<svg class="${cls}" viewBox="-6 -8 212 234" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">`
-        + `<g transform="translate(2.5 4)" fill="#b9c8d8" stroke="#b9c8d8" stroke-width="17" opacity=".55">${e}</g>`
-        + `<g fill="#fff" stroke="#fff" stroke-width="16">${e}</g>${parts.join('')}</svg>`;
+      return `<svg class="${cls}" viewBox="${box}" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">`
+        + `<g transform="translate(${n1(rim * 0.16)} ${n1(rim * 0.25)})" fill="#b9c8d8" stroke="#b9c8d8" stroke-width="${rim + 1}" opacity=".55">${e}</g>`
+        + `<g fill="#fff" stroke="#fff" stroke-width="${rim}">${e}</g>${parts.join('')}</svg>`;
     },
   };
   return api;
@@ -75,7 +77,7 @@ const KINDS = {
     coats: [[C.orange, C.cream], [C.grey, WHITE], [C.cream, C.pink], [C.dark, C.slate], [WHITE, C.pink]],
     tail: (s, [a]) => s.put('M134 182C160 188 172 168 164 148C161 139 150 143 154 151C160 166 150 174 132 168Z', a),
     ears: pointEars(8),
-    face(s, c, R) { muzzle(17, 11)(s, [0, c[1] === C.pink ? '#f6ece2' : c[1]]); if (R() < 0.6) s.pen('M100 42V54M90 43L92 53M110 43L108 53', { line: 3 }); whiskers(s); nose(s, 95, 5); },
+    face(s, c, R, covered) { muzzle(17, 11)(s, [0, c[1] === C.pink ? '#f6ece2' : c[1]]); if (R() < 0.6 && !covered) s.pen('M100 42V54M90 43L92 53M110 43L108 53', { line: 3 }); whiskers(s); nose(s, 95, 5); },
   },
   dog: {
     coats: [[C.sand, C.cocoa], [WHITE, C.brown], [C.brown, C.cream], [C.cream, C.orange], [C.grey, C.dark]],
@@ -189,6 +191,16 @@ const HATS = {
   beret(s) { s.put('M62 47C54 26 90 14 116 18C146 22 150 44 135 49Q98 41 62 47Z', C.sky); s.pen('M102 17Q102 10 107 8', { edge: true, line: 4 }); },
   tophat(s) { s.put('M80 40L78 8Q101 2 122 8L120 40Z', C.dark); s.put('M79 30Q100 25 121 30L120 40Q100 35 80 40Z', C.red, { line: 2.4 }); s.put('M66 43Q100 32 134 43Q133 50 126 49Q100 41 74 49Q67 50 66 43Z', C.dark); },
 };
+// Only for heads they fit on.
+const ROUND = ['fox', 'bear', 'panda', 'pig', 'penguin', 'duck', 'capybara'];
+const PLAIN_EYES = ['cat', 'dog', 'bear', 'bunny', 'fox', 'penguin', 'duck', 'pig', 'mouse', 'hedgehog', 'axolotl'];
+Object.assign(HATS, {
+  bow(s) { s.put('M124 42C112 28 102 30 103 42C104 53 114 53 124 44C134 53 145 53 146 42C146 30 136 28 124 42Z', C.rose); s.put(s.oval(124, 43, 6, 6), C.red, { line: 2.6 }); },
+  headphones: Object.assign((s) => { s.pen('M49 80C44 24 156 24 151 80', { line: 10, edge: true }); s.pen('M49 80C44 24 156 24 151 80', { line: 4.6, color: C.red }); s.put(s.oval(49, 84, 9, 15, 0.05), C.red, { mirror: true }); }, { fits: ROUND }),
+  glasses: Object.assign((s) => { s.pen(s.oval(78, 84, 13, 13, 0, 0.01), { mirror: true, line: 3.2 }); s.pen('M91 82Q100 77 109 82M65 82L53 79M135 82L147 79', { line: 3.2 }); }, { fits: PLAIN_EYES }),
+});
+const HAT_COLOR = { party: C.sky, beanie: C.red, leaf: C.leaf, flower: C.pink, crown: C.yellow, mushroom: C.red, nightcap: C.lilac, beret: C.sky, tophat: C.dark, bow: C.rose, headphones: C.red, glasses: INK, orange: C.orange };
+const hatsFor = (kind) => [...(KINDS[kind].hats || Object.keys(HATS).filter((h) => !HATS[h].fits)), ...Object.keys(HATS).filter((h) => HATS[h].fits?.includes(kind))];
 const orange = (s) => { s.put(s.oval(100, 30, 15, 13), C.orange); s.put('M100 18C104 8 114 6 120 9C117 17 109 20 100 18Z', C.leaf, { line: 2.4 }); };
 const NECKS = {
   scarf(s, c) {
@@ -203,22 +215,6 @@ const NECKS = {
   bowtie(s, c) { s.put('M100 134L82 125Q78 134 82 144L100 136L118 144Q122 134 118 125Z', c); s.put(s.oval(100, 135, 5, 5), c, { line: 2.4 }); },
   bandana(s, c) { s.put('M66 125Q100 140 134 125L132 133Q118 138 100 158Q82 138 68 133Z', c); s.dab(s.oval(88, 139, 2.4, 2.4), WHITE); s.dab(s.oval(100, 145, 2.4, 2.4), WHITE); s.dab(s.oval(112, 139, 2.4, 2.4), WHITE); },
 };
-// Things to hold. `paws` is where they're gripped, and each is drawn so that
-// spot is really on it. One paw: a stick through (50, 157), out to the side.
-// Two paws: hugged in front of the tummy, between the chin and the feet.
-const ONE = [[50, 157]];
-const two = (reach, y) => [[100 - reach, y], [100 + reach, y]];
-const HOLDS = {
-  flower: { paws: ONE, draw(s) { s.pen('M55 180C53 170 51 160 46 128', { edge: true, line: 3.6, color: '#4f9455' }); for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.283; s.put(s.oval(44 + Math.cos(a) * 9.5, 122 + Math.sin(a) * 9.5, 6.5, 6.5), WHITE, { line: 2.4 }); } s.put(s.oval(44, 122, 6, 6), C.yellow, { line: 2.4 }); } },
-  pencil: { paws: ONE, draw(s) { s.put('M37.2 131.5L48.8 128.5L61.5 176L49.9 179Z', C.yellow); s.put('M37.2 131.5L39.5 115L48.8 128.5Z', C.cream); s.dab('M38.8 120.5L39.5 115L42.6 119.5Z', INK); s.put('M49.9 179L61.5 176L63.5 183.5L51.9 186.5Z', C.rose); } },
-  brush: { paws: ONE, draw(s) { s.put('M33.6 110L42.4 107.8L60.9 178.5L52.1 180.7Z', C.sky); s.put('M33.6 110L37 123L27.6 125.5L24.2 112.5Z', WHITE); s.pen('M25.5 116.8L35 114.3M26.5 121L36 118.5', { line: 1.8 }); } },
-  balloon: { paws: ONE, draw(s) { s.pen('M54 182C56 170 51 162 48 148C44 126 34 112 31 94', { edge: true, line: 2.4 }); s.put('M28 88C12 84 6 66 12 52C20 36 42 40 45 58C47 74 40 86 32 88L34 94H26Z', C.red); s.pen('M19 58Q21 51 27 50', { line: 3, color: WHITE }); } },
-  book: { paws: two(33, 166), draw(s) { s.put('M69 141Q86 134 100 142Q114 134 131 141V172H69Z', WHITE); s.put('M65 146Q84 139 100 147Q116 139 135 146V181Q116 174 100 182Q84 174 65 181Z', C.red); s.pen('M100 147V182', { line: 2.6 }); s.dab(s.oval(117, 158, 6, 5), C.cream); } },
-  heart: { paws: two(21, 166), draw(s) { s.put('M100 186C70 168 72 140 88 140C95 140 99 145 100 150C101 145 105 140 112 140C128 140 130 168 100 186Z', C.red); s.pen('M84 152Q84 147 88 146', { line: 3, color: WHITE }); } },
-  mug: { paws: two(24, 169), draw(s) { s.pen('M124 150C141 147 141 174 122 174', { line: 4.4 }); s.put('M73 142Q100 147 127 142L123 181Q100 186 77 181Z', C.sky); s.dab('M100 165C92 160 92 153 96 153C98 153 100 155 100 157C100 155 102 153 104 153C108 153 108 160 100 165Z', WHITE); } },
-  pawn: { paws: ONE, draw(s) { s.put('M30 184L33 176C41 169 43 156 40 140H58C55 156 57 169 65 176L68 184Q49 188 30 184Z', C.cream); s.put('M35 139Q49 135 63 139Q62 145 49 145Q36 145 35 139Z', C.cream, { line: 2.6 }); s.put(s.oval(49, 126, 11, 11), C.cream); } },
-  fish: { paws: two(15, 174), draw(s) { s.put('M62 161C73 143 104 143 119 158L137 146Q132 161 137 176L119 165C104 180 73 179 62 161Z', C.blue); s.pen('M75 158h.1', { line: 4.6 }); s.pen('M87 152Q82 161 87 170', { line: 2.4 }); } },
-};
 const NECK_COLORS = [C.sky, C.red, C.yellow, C.leaf, C.lilac];
 
 // ---------- putting one together ----------
@@ -226,12 +222,16 @@ export function animal(seed) {
   const R = rng(hash(`animal${seed}`));
   const pick = (list) => list[Math.floor(R() * list.length)];
   const kind = pick(KIND_NAMES), coat = pick(KINDS[kind].coats);
-  const hat = R() < 0.62 ? (KINDS[kind].fruit && R() < 0.6 ? 'orange' : pick(KINDS[kind].hats || Object.keys(HATS))) : null;
-  let neck = R() < 0.5 ? pick(Object.keys(NECKS)) : null;
-  let hold = R() < 0.72 ? pick(Object.keys(HOLDS)) : null;
-  if (hold === 'balloon' && ['elephant', 'koala', 'axolotl', 'mouse', 'hedgehog'].includes(kind)) hold = 'heart'; // no room beside the head
-  if (hold && HOLDS[hold].paws.length === 2) neck = null; // half hidden, it only looks like a collar
-  return { seed, kind, coat, hat, neck, hold, neckColor: pick(NECK_COLORS), mood: pick(['open', 'open', 'happy', 'wink']), tongue: R() < 0.18, tilt: n1((R() - 0.5) * 12), name: pick(NAMES[kind]) };
+  const fur = coat[0], paw = KINDS[kind].limbs && !KINDS[kind].wings ? KINDS[kind].limbs : fur;
+  const maybe = (chance, list) => { const roll = R(); return roll < chance && list.length ? pick(list) : null; };
+  const costume = maybe(0.45, Object.keys(COSTUMES).filter((c) => { const { suit, sleeves, hat } = COSTUMES[c]; return !(c === 'bee' && kind === 'bunny') /* feelers and tall ears tangle */ && apart(suit, fur) && apart(sleeves, paw) && (KINDS[kind].hats || apart(hat, fur)); }));
+  // The rest is for animals without a costume.
+  const hats = [...(KINDS[kind].fruit ? ['orange', 'orange', 'orange'] : []), ...hatsFor(kind)];
+  const hat = costume ? null : maybe(0.65, hats.filter((h) => apart(HAT_COLOR[h], fur)));
+  let neck = costume ? null : maybe(0.5, Object.keys(NECKS));
+  const hold = maybe(0.75, (costume ? COSTUMES[costume].props : propsFor(kind, hat)).filter((p) => apart(PROP_COLOR[p], paw)));
+  if (hold && PROPS[hold].paws.length === 2) neck = null; // half hidden, it only looks like a collar
+  return { seed, kind, coat, costume, hat, neck, hold, neckColor: pick(NECK_COLORS.filter((c) => coat.every((x) => apart(c, x)))), mood: pick(['open', 'open', 'happy', 'wink']), tongue: R() < 0.18, tilt: n1((R() - 0.5) * 12), name: pick(NAMES[kind]) };
 }
 // Only read aloud by screen readers, for people who can't see the drawing.
 export const title = (a) => `${a.name} the ${a.kind}`;
@@ -239,34 +239,45 @@ export const title = (a) => `${a.name} the ${a.kind}`;
 export function drawAnimal(a, { happy = false, cls = 'animal' } = {}) {
   const R = rng(hash(`draw${a.seed}`)), k = KINDS[a.kind], s = sheet(R), c = a.coat, [main, second] = c;
   const limbs = k.limbs || main, wide = k.wide || 1;
-  k.tail?.(s, c);
+  const suit = COSTUMES[a.costume];
+  if (!suit?.tail) k.tail?.(s, c);
+  suit?.back?.(s);
   // body
-  if (k.limbs === C.orange) s.put('M72 204C66 192 92 188 94 198C95 206 78 208 72 204Z', limbs, { mirror: true });
-  s.put(s.oval(100, 162, 40, 37, 0.05), k.belly || main);
-  s.dab(s.oval(100, 168, 25, 26), k.tummy || k.belly || (main === WHITE ? '#f3f6fa' : second === C.dark ? main : second === C.rose ? C.cream : second));
-  k.chest?.(s, c);
-  if (k.limbs !== C.orange) s.put(s.oval(76, 193, 17, 11), limbs, { mirror: true });
-  // Arms are thick strokes from (75, 146). The outline is cut square at the
-  // shoulder and the colour isn't, so an arm grows out of the body with no seam.
-  const hold = a.hold && HOLDS[a.hold], paws = hold ? hold.paws : [], armColor = k.wings ? main : limbs;
+  const feet = suit?.boots || limbs;
+  if (k.limbs === C.orange && !suit) s.put('M72 204C66 192 92 188 94 198C95 206 78 208 72 204Z', limbs, { mirror: true });
+  s.put(s.oval(100, 162, 40, 37, 0.05), suit?.suit || k.belly || main);
+  if (suit) suit.front(s);
+  else {
+    s.dab(s.oval(100, 168, 25, 26), k.tummy || k.belly || (main === WHITE ? '#f3f6fa' : second === C.dark ? main : second === C.rose ? C.cream : second));
+    k.chest?.(s, c);
+  }
+  if (k.limbs !== C.orange || suit) s.put(s.oval(76, 193, 17, 11), feet, { mirror: true });
+  // Arms are thick strokes from (75, 146). On a body of the same colour the outline
+  // is cut square at the shoulder, so the arm grows out of it; otherwise there's a seam.
+  const hold = a.hold && PROPS[a.hold], paws = hold ? hold.paws : [], armColor = k.wings ? main : limbs, sleeve = suit?.sleeves || armColor, seam = sleeve !== (suit?.suit || k.belly || main);
   const arm = (d, x, y, mirror) => {
-    s.pen(d, { line: 23, edge: true, mirror, cap: 'butt' });
+    s.pen(d, { line: 23, edge: true, mirror, cap: seam ? 'round' : 'butt' });
     s.pen(`M${x} ${y}h.1`, { line: 23, edge: true, mirror });
-    s.pen(d, { line: 17, color: armColor, mirror });
+    // the colour starts a touch inside the body, so no hairline shows at the join
+    s.pen(seam ? d : d.replace(/^M([\d.]+) [\d.]+/, (m0, sx) => `M${sx < 100 ? 76 : 124} 145.5L${m0.slice(1)}`), { line: 17, color: sleeve, mirror, cap: seam ? 'round' : 'butt' });
+    s.pen(`M${x} ${y}h.1`, { line: 17, color: sleeve, mirror });
+    if (suit) s.put(s.oval(x, y + 3, 10, 9, 0, 0.01), armColor, { mirror }); // a bare paw at the end of the sleeve
   };
+  const wings = k.wings && !suit;
   const flip = (d) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${200 - x} ${y}`);
   const wing = 'M70 138C50 142 40 160 45 177C58 175 72 166 76 150Z', rest = 'M75 146C64 150 58 158 58 168';
   if (paws.length === 2) arm(`M75 146C60 150 58 160 ${paws[0][0]} ${paws[0][1]}`, ...paws[0], true);
   else {
-    if (k.wings) s.put(flip(wing), armColor); else arm(flip(rest), 142, 168);
+    if (wings) s.put(flip(wing), armColor); else arm(flip(rest), 142, 168);
     if (paws.length) arm('M75 146C66 148 58 152 51 157', 51, 157);
-    else if (k.wings) s.put(wing, armColor); else arm(rest, 58, 168);
+    else if (wings) s.put(wing, armColor); else arm(rest, 58, 168);
   }
+  suit?.over?.(s);
   if (a.neck) NECKS[a.neck](s, a.neckColor);
   // head
-  if (!(k.tuft && a.hat)) k.ears?.(s, c, R);
+  if (!(k.tuft && (a.hat || suit?.head))) k.ears?.(s, c, R);
   s.put(s.oval(100, 84, 51 * wide, 43, 0.045, 0.012), main);
-  k.face?.(s, c, R);
+  k.face?.(s, c, R, a.hat || suit?.head);
   // eyes
   const [ex, ey] = k.eyes || [78, 84], ink = k.eye || INK, mood = happy ? 'happy' : k.sleepy ? 'sleepy' : a.mood;
   const smile = `M${ex - 6} ${ey + 2}Q${ex} ${ey - 7} ${ex + 6} ${ey + 2}`;
@@ -292,6 +303,7 @@ export function drawAnimal(a, { happy = false, cls = 'animal' } = {}) {
     else { if (a.tongue) s.put(`M95 ${y + 5}V${y + 11}Q100 ${y + 17} 105 ${y + 11}V${y + 5}Z`, C.rose, { edge: false, line: 2.2 }); s.pen(`M89 ${y + 1}Q94 ${y + 8} 100 ${y + 2}Q106 ${y + 8} 111 ${y + 1}`, { line: 2.8 }); }
   }
   k.over?.(s, c);
+  if (!k.hats) suit?.head?.(s);
   if (a.hat) (a.hat === 'orange' ? orange : HATS[a.hat])(s);
   // What it's holding, then the paws round it.
   if (hold) {
@@ -305,8 +317,11 @@ export function drawAnimal(a, { happy = false, cls = 'animal' } = {}) {
   return s.svg(cls);
 }
 
-// A fresh seed whose animal isn't one of the kinds seen lately.
+// A fresh seed whose animal is a kind, and in a costume, not seen lately.
 export function freshSeed(recent, random = Math.random) {
-  const seen = new Set(recent.map((x) => animal(x).kind));
-  for (;;) { const seed = Math.floor(random() * 2 ** 31); if (!seen.has(animal(seed).kind)) return seed; }
+  const old = recent.map(animal), kinds = new Set(old.map((a) => a.kind)), worn = new Set(old.map((a) => a.costume).filter(Boolean));
+  for (;;) {
+    const seed = Math.floor(random() * 2 ** 31), a = animal(seed);
+    if (!kinds.has(a.kind) && !worn.has(a.costume)) return seed;
+  }
 }
