@@ -73,7 +73,11 @@ The key in `tools/kiss.keystore` is public on purpose. It only gives every build
 
 ## Credits
 
-Handwriting: [Zen Kurenaido](https://github.com/googlefonts/zen-kurenaido). Labels: Zen Kaku Gothic New. Both under the [Open Font License](fonts/OFL.txt). The Android app is wrapped with [Capacitor](https://capacitorjs.com).
+**Drawings.** The animals, costumes, sun, moon and logo were made for KISS with the help of Claude, an AI. They're drawn by the code in `js/ui/`, and no one else's artwork was copied or traced.
+
+**Lettering.** The handwriting is [Zen Kurenaido](https://github.com/googlefonts/zen-kurenaido) and the small labels are [Zen Kaku Gothic New](https://github.com/googlefonts/zen-kakugothic), by their project authors, under the [Open Font License](fonts/OFL.txt).
+
+**Android app.** Wrapped with [Capacitor](https://capacitorjs.com).
 
 ## License
 
