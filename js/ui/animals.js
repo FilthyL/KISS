@@ -144,7 +144,7 @@ const KINDS = {
     chest: (s) => s.pen('M84 152q5 5 10 0M106 152q5 5 10 0M95 164q5 5 10 0M84 176q5 5 10 0M106 176q5 5 10 0', { line: 2.2 }),
   },
   hedgehog: {
-    coats: [[C.cream, C.cocoa], [C.sand, C.dark], [WHITE, C.brown]], tummy: '#fff6e6',
+    coats: [[C.cream, C.cocoa], [C.sand, C.dark], [WHITE, C.brown]], tummy: '#fff6e6', hats: ['leaf', 'flower', 'party', 'crown', 'tophat', 'beanie', 'orange'],
     ears(s, [a, b], R) {
       const pts = [], n = 21;
       for (let i = 0; i <= n * 2; i++) { const t = 0.32 - (i / (n * 2)) * (Math.PI + 0.64), r = i % 2 ? 75 + R() * 5 : 59; pts.push(`${n1(100 + Math.cos(t) * r)} ${n1(92 + Math.sin(t) * r * 0.92)}`); }
@@ -191,7 +191,7 @@ const HATS = {
 };
 const orange = (s) => { s.put(s.oval(100, 30, 15, 13), C.orange); s.put('M100 18C104 8 114 6 120 9C117 17 109 20 100 18Z', C.leaf, { line: 2.4 }); };
 const NECKS = {
-  scarf(s, c) { s.put('M66 124Q100 142 134 124L136 136Q100 154 64 136Z', c); s.put('M116 138L128 134L134 162L120 165Z', c); s.pen('M121 156L133 153', { line: 2.2 }); },
+  scarf(s, c, hugging) { s.put('M66 124Q100 142 134 124L136 136Q100 154 64 136Z', c); if (hugging) return; s.put('M116 138L128 134L134 162L120 165Z', c); s.pen('M121 156L133 153', { line: 2.2 }); },
   bowtie(s, c) { s.put('M100 134L82 125Q78 134 82 144L100 136L118 144Q122 134 118 125Z', c); s.put(s.oval(100, 135, 5, 5), c, { line: 2.4 }); },
   bandana(s, c) { s.put('M66 125Q100 140 134 125L132 133Q118 138 100 158Q82 138 68 133Z', c); s.dab(s.oval(88, 139, 2.4, 2.4), WHITE); s.dab(s.oval(100, 145, 2.4, 2.4), WHITE); s.dab(s.oval(112, 139, 2.4, 2.4), WHITE); },
 };
@@ -252,7 +252,7 @@ export function drawAnimal(a, { happy = false, cls = 'animal' } = {}) {
     if (paws.length) arm('M75 146C66 148 58 152 51 157', 51, 157);
     else if (k.wings) s.put(wing, armColor); else arm(rest, 58, 168);
   }
-  if (a.neck) NECKS[a.neck](s, a.neckColor);
+  if (a.neck) NECKS[a.neck](s, a.neckColor, paws.length === 2); // no loose end behind a hugged thing
   // head
   if (!(k.tuft && a.hat)) k.ears?.(s, c, R);
   s.put(s.oval(100, 84, 51 * wide, 43, 0.045, 0.012), main);
