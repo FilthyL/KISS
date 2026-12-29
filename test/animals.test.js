@@ -18,6 +18,20 @@ test('every kind turns up and every drawing is clean', () => {
   assert.deepEqual([...kinds].sort(), [...KIND_NAMES].sort());
 });
 
+test('eyes agree, eyes stay uncovered and held things are gripped', () => {
+  for (let s = 0; s < 1500; s++) {
+    const a = animal(s), svg = drawAnimal({ ...a, mood: 'open' });
+    // An eye is an ink oval directly followed by its white glint.
+    const eyes = [...svg.matchAll(/<path d="M([\d.]+) ([\d.]+)[^"]*" fill="#23305a"\/><path d="M([\d.]+) ([\d.]+)[^"]*" fill="#fffefb"\/>/g)].slice(-2).map((m) => m.slice(1).map(Number));
+    if (a.kind !== 'capybara') {
+      assert.equal(eyes.length, 2, `seed ${s}`);
+      for (const [x, , gx] of eyes) assert.ok(gx < x, `seed ${s}: a glint is on the wrong side`);
+    }
+    if (a.kind === 'frog') assert.ok([null, 'leaf', 'orange'].includes(a.hat), `seed ${s}: a frog's hat would cover its eyes`);
+    if (a.hold === 'balloon') assert.ok(!['elephant', 'koala', 'axolotl', 'mouse', 'hedgehog'].includes(a.kind));
+  }
+});
+
 test('no kind repeats within eight days', () => {
   const seeds = [];
   for (let i = 0; i < 60; i++) seeds.push(freshSeed(seeds.slice(-8)));

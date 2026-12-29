@@ -22,7 +22,7 @@ export function ringsAt(r) {
 // Every ring of every reminder that's on. ids are 1, 2, 3… as Android wants numbers.
 export function plan(reminders, format = (t) => t) {
   return reminders.filter((r) => r.on).flatMap((r) => ringsAt(r).map((m) => ({
-    ...clock(m), title: r.text, body: r.sleep ? `${r.sleep} hours from now is ${format(wakeTime(r))}.` : '',
+    ...clock(m), title: r.text, body: r.sleep ? `${r.sleep} hours, up at ${format(wakeTime(r))}.` : '',
   }))).map((n, i) => ({ id: i + 1, ...n }));
 }
 

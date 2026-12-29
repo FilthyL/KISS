@@ -13,14 +13,14 @@ test('all day long rings from start to end', () => {
 test('bedtime says when you’ll be up', () => {
   const r = makeReminder({ text: 'Sleep', from: '23:30', sleep: 8 });
   assert.equal(wakeTime(r), '07:30');
-  assert.equal(plan([r])[0].body, '8 hours from now is 07:30.');
+  assert.equal(plan([r])[0].body, '8 hours, up at 07:30.');
 });
 
 test('a new book reminds you to open it, drink and sleep', () => {
   const rings = plan(newBook('2026-06-18').reminders);
   assert.equal(rings.length, 8);
   assert.deepEqual(rings.map((r) => r.id), [1, 2, 3, 4, 5, 6, 7, 8]);
-  assert.deepEqual(rings.at(-1), { id: 8, hour: 23, minute: 0, title: 'Go to sleep', body: '8 hours from now is 07:00.' });
+  assert.deepEqual(rings.at(-1), { id: 8, hour: 23, minute: 0, title: 'Go to sleep', body: '8 hours, up at 07:00.' });
 });
 
 test('ones that are off stay quiet', () => assert.deepEqual(plan([makeReminder({ text: 'x', on: false })]), []));
