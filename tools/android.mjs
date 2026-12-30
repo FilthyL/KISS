@@ -25,6 +25,12 @@ const main = 'android/app/src/main', res = `${main}/res`;
 edit(`${main}/AndroidManifest.xml`, [
   // The book is private: keep it out of cloud backups.
   ['android:allowBackup="true"', 'android:allowBackup="false"'],
+  // Installing an update clears the alarms. The plugin sets them again after a
+  // restart; this has it do the same after an update.
+  ['    </application>', `        <receiver android:name="com.capacitorjs.plugins.localnotifications.LocalNotificationRestoreReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+        </receiver>
+    </application>`],
   // Reminders ring on the minute. Android 13+ grants this one without asking.
   ['<uses-permission android:name="android.permission.INTERNET" />', '<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />'],
 ]);
@@ -34,7 +40,7 @@ edit(`${main}/AndroidManifest.xml`, [
 // for that. It's public, so it proves nothing about who built an APK.
 edit('android/app/build.gradle', [
   ['versionCode 1', `versionCode ${Number(process.env.BUILD_NUMBER) || 1}`],
-  ['versionName "1.0"', `versionName "${JSON.parse(readFileSync('package.json')).version}"`],
+  ['versionName "1.0"', `versionName "${process.env.KISS_VERSION || JSON.parse(readFileSync('package.json')).version}"`],
   ['    buildTypes {\n        release {\n            minifyEnabled true', `    signingConfigs {
         kiss { storeFile file('../../tools/kiss.keystore'); storePassword 'android'; keyAlias 'kiss'; keyPassword 'android' }
     }

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Tries kiss.apk on a running emulator: do reminders ring at their time, ring
-# again the next day on a phone that's asleep, and survive a restart?
+# again the next day on a phone that's asleep, and survive a restart? And does an
+# old version (old.apk) hear about a new one, and update without losing anything?
 set -euo pipefail
 APP=io.github.filthyl.kiss
 say() { echo "::notice title=Emulator::$*"; }
@@ -15,7 +16,33 @@ eight() { [ "$(alarms)" = 8 ]; }
 clock() { adb shell "date $1" >/dev/null; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null; }
 boot() { adb wait-for-device; until_true 60 sh -c '[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]'; }
 
+# Where some words are on the screen, as "x y", or nothing.
+find_text() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep "text=\"[^\"]*$1" | head -1 | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/' | awk 'NF == 4 {print int(($1 + $3) / 2), int(($2 + $4) / 2)}'; }
+sees() { [ -n "$(find_text "$1")" ]; }
+browsing() { [ "$(adb shell dumpsys activity activities | grep -c 'github.com/FilthyL/KISS/releases/download')" -gt 0 ]; }
+
 adb root; sleep 3; boot
+
+# ---------- updating ----------
+adb install old.apk
+adb shell pm grant $APP android.permission.POST_NOTIFICATIONS
+adb shell am start -W -n $APP/.MainActivity
+until_true 30 eight || fail "the old version set $(alarms) of 8 reminders"
+latest=$(curl -s https://api.github.com/repos/FilthyL/KISS/releases/latest | sed -nE 's/.*"tag_name": *"([^"]*)".*/\1/p')
+if [[ $latest == v* ]]; then
+  until_true 15 sees 'new KISS' || fail "the old version didn't notice $latest"
+  shot update
+  adb shell input tap $(find_text 'Get it')
+  until_true 10 browsing || fail 'Get it did not open the download'
+  say "An old version noticed $latest, and Get it opened the download"
+else say "No numbered release yet, so there was no update to notice"; fi
+adb shell am force-stop com.android.chrome || true
+adb install -r kiss.apk
+until_true 20 eight || fail "after updating, $(alarms) of 8 reminders are set"
+say "All 8 reminders were still set after updating, without opening the app"
+adb uninstall $APP
+
+# ---------- reminders ----------
 adb shell settings put global auto_time 0
 clock 061812002026.00
 adb install -r kiss.apk

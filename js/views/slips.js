@@ -1,6 +1,7 @@
 // The slips of paper that pop up to change something. Each `open…` fills the one
 // <dialog> and calls back when it's saved; closing it any other way changes nothing.
 import { MAX_TIMES } from '../config.js';
+import { downloadUrl } from '../update.js';
 import * as m from '../model.js';
 import { $, html, raw, longDate, toast } from '../ui/dom.js';
 import { loop } from '../ui/ink.js';
@@ -94,6 +95,13 @@ export function openSticker(book, key, swap) {
   const a = animal(book.days[key].animal);
   open(html`<div class="portrait">${raw(drawAnimal(a, { happy: true }))}<h2>${a.name}</h2><p class="note">${longDate(key)}</p></div>
     <div class="acts">${swap ? html`<button type="button" class="link" data-do="swap">Get another</button>` : html`<span></span>`}${main('Close')}</div>`, { act: { swap } });
+}
+
+export function openUpdate({ version, notes }) {
+  open(html`<h2>There’s a new KISS</h2>
+    ${notes.length > 0 && html`<ul class="news">${notes.map((n) => html`<li>${n}</li>`)}</ul>`}
+    <p class="note">Tap Get it, then open the file when it’s downloaded. Your book stays as it is.</p>
+    <div class="acts"><button type="submit" class="link">Later</button><a class="main" href="${downloadUrl(version)}" target="_blank" rel="noopener">Get it${raw(loop('get'))}</a></div>`);
 }
 
 export function openCopy(store) {

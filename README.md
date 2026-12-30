@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">
-  <a href="https://github.com/FilthyL/KISS/releases/download/android/kiss.apk">Get it on Android</a> &nbsp;·&nbsp;
+  <a href="https://github.com/FilthyL/KISS/releases/latest/download/kiss.apk">Get it on Android</a> &nbsp;·&nbsp;
   <a href="https://filthyl.github.io/KISS/">Open it in your browser</a>
 </h3>
 
@@ -34,13 +34,13 @@
 
 ## Getting it
 
-**On an Android phone:** [download KISS](https://github.com/FilthyL/KISS/releases/download/android/kiss.apk) and open the file. Your phone will ask if it's okay to install it. Say yes, and allow notifications so the reminders can reach you.
+**On an Android phone:** [download KISS](https://github.com/FilthyL/KISS/releases/latest/download/kiss.apk) and open the file. Your phone will ask if it's okay to install it. Say yes, and allow notifications so the reminders can reach you. When there's a new version, KISS tells you.
 
 **On anything else:** [open KISS](https://filthyl.github.io/KISS/) in your browser and add it to your home screen. It works without internet too. Reminders only show up there while it's open.
 
 ## It's yours alone
 
-What you write stays on your own phone or computer. There's no account, no ads, and nobody can see it, not even whoever shared this with you. Everyone who opens KISS gets their own blank notebook.
+What you write stays on your own phone or computer. There's no account, no ads, and nobody can see it, not even whoever shared this with you. The Android app goes online for one thing: once a day it asks GitHub if there's a new version. Nothing you wrote is sent. Everyone who opens KISS gets their own blank notebook.
 
 Getting a new phone? Go to **Reminders**, then **Back up my book**.
 
@@ -68,7 +68,9 @@ npm test
 | The Android wrapper | `tools/android.mjs` |
 | The icon. Edit `icons/logo.svg`, then run `node tools/pictures.mjs` | `icons/` |
 
-Every push builds the Android app and tries its reminders on an emulator (`test/device.sh`). A push to `main` also publishes the website and the APK.
+Every push builds the Android app and tries its reminders and updating on an emulator (`test/device.sh`). A push to `main` also publishes the website.
+
+**To release a new version of the app:** write what's new at the top of `CHANGELOG.md`, run `npm version 1.2.0 --no-git-tag-version` with the new number, and push to `main`. Once the checks pass it becomes a [release](https://github.com/FilthyL/KISS/releases), and phones with KISS hear about it within a day (`js/update.js`).
 
 The key in `tools/kiss.keystore` is public on purpose. It only gives every build the same signature so updates install over each other. Get the APK from this repo's releases and nowhere else.
 

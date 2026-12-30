@@ -43,7 +43,7 @@ export function stickersView(book, { now }) {
 const span = (min) => (min % 60 ? (min < 60 ? `${min} minutes` : `${Math.floor(min / 60)} h ${min % 60} min`) : min === 60 ? 'hour' : `${min / 60} hours`);
 export const whenText = (r) => (r.every ? `every ${span(r.every)}, ${niceTime(r.from)} to ${niceTime(r.to)}` : r.sleep ? `${niceTime(r.from)}, for ${r.sleep} hours, up at ${niceTime(wakeTime(r))}` : niceTime(r.from));
 
-export function remindersView(book, { permission, app }) {
+export function remindersView(book, { permission, app, update }) {
   const ask = {
     prompt: html`<p class="note">Reminders are off.</p><p><button class="main" data-act="allow">Turn them on${raw(loop('allow'))}</button></p>`,
     denied: html`<p class="note">Notifications are blocked. Turn them on for KISS in your ${app ? 'phone’s app settings' : 'browser’s site settings'}.</p>`,
@@ -58,6 +58,7 @@ export function remindersView(book, { permission, app }) {
       <button class="more" data-act="edit-reminder" data-id="${r.id}" aria-label="Change ${r.text}">${raw(dots())}</button></li>`)}</ul>
     <button class="write" style="width:100%" data-act="edit-reminder"><span class="plus" aria-hidden="true">+</span><span style="padding-left:12px;color:var(--print)">another reminder…</span></button>
     <div style="padding:var(--l) 18px 0 calc(var(--margin) + 12px)">
+      ${update && html`<p><button class="link" data-act="update">Get the new KISS</button></p>`}
       ${ask}
       ${!app && permission === 'granted' && html`<p class="note">Keep KISS open to get these. The Android app reminds you even when it’s closed.</p>`}
       <p><button class="link" data-act="sound">Turn pen sounds ${book.sound ? 'off' : 'on'}</button></p>

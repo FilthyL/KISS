@@ -165,6 +165,9 @@ dialog[open] { animation: slip .2s ease-out; }
 .under .main { position: absolute; right: 6px; top: 0; height: var(--l); font-size: 22px; }
 .sub .note { margin-left: 14px; }
 .main .loop { position: absolute; inset: 4px 0 2px; width: 100%; height: calc(100% - 6px); }
+a.main { text-decoration: none; }
+.news li { font-size: 20px; padding-left: 18px; text-indent: -18px; }
+.news li::before { content: "x"; color: var(--pen); display: inline-block; width: 18px; text-indent: 0; }
 .portrait { text-align: center; }
 .portrait .animal { width: auto; height: calc(var(--l) * 6); margin: 0 auto; padding-top: 10px; }
 

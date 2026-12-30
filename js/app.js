@@ -3,13 +3,14 @@ import * as m from './model.js';
 import { IDEAS } from './config.js';
 import { openStore } from './store.js';
 import * as rem from './reminders.js';
+import { findUpdate, markSeen } from './update.js';
 import { $, html, niceTime, raw } from './ui/dom.js';
 import { loop } from './ui/ink.js';
 import { sounds } from './ui/sound.js';
 import { freshSeed } from './ui/animals.js';
 import { skyView, todayView } from './views/today.js';
 import { monthView, remindersView, stickersView } from './views/pages.js';
-import { closeSlip, openCopy, openHabit, openReminder, openSticker } from './views/slips.js';
+import { closeSlip, openCopy, openHabit, openReminder, openSticker, openUpdate } from './views/slips.js';
 
 const TABS = [['today', 'Today'], ['month', 'Month'], ['stickers', 'Stickers'], ['reminders', 'Reminders']];
 const wide = matchMedia('(min-width: 960px)');
@@ -17,7 +18,7 @@ const store = openStore();
 
 // What's on screen, as opposed to what's in the book.
 let now = m.today();
-const ui = { key: now, month: now, fresh: null, justToday: false, tap: 0, permission: 'granted' };
+const ui = { key: now, month: now, fresh: null, justToday: false, tap: 0, permission: 'granted', update: null };
 
 // Everyone who opens the book today finds an animal they haven't seen lately.
 function meetAnimal(again = false) {
@@ -32,7 +33,7 @@ const views = {
   today: () => todayView(store.book, { ...ui, now }),
   month: () => monthView(store.book, { month: ui.month, now }),
   stickers: () => stickersView(store.book, { now }),
-  reminders: () => remindersView(store.book, { permission: ui.permission, app: rem.isApp() }),
+  reminders: () => remindersView(store.book, { permission: ui.permission, app: rem.isApp(), update: ui.update }),
 };
 const here = () => { const h = location.hash.slice(1); return views[h] ? h : 'today'; };
 const showing = () => { const p = here(); return wide.matches ? ['today', p === 'today' ? 'month' : p] : [p]; };
@@ -85,6 +86,7 @@ const acts = {
   ring({ id }) { hear(store.book.reminders.find((x) => x.id === id).on ? 'undo' : 'x'); store.change((b) => { const r = b.reminders.find((x) => x.id === id); return m.putReminder(b, { ...r, on: !r.on }); }); },
   async allow() { ui.permission = await rem.askPermission(); draw(); rem.schedule(store.book.reminders, niceTime); },
   sound() { store.change((b) => ({ ...b, sound: !b.sound })); hear('xAndStrike'); },
+  update: () => openUpdate(ui.update),
   copy: () => openCopy(store),
 };
 function add(h) { store.change((b) => m.addHabit(b, h, now, ui.justToday)); $('#write input').value = ''; }
@@ -112,10 +114,18 @@ function ringAgain() {
 }
 store.subscribe(() => { draw(); ringAgain(); });
 
+// Mentions a new version once. After that it waits on the Reminders page.
+async function lookForUpdate() {
+  ui.update = await findUpdate(now);
+  if (!ui.update) return;
+  draw();
+  if (ui.update.first && !$('#slip').open && !$('#write input')?.value) { markSeen(ui.update.version); openUpdate(ui.update); }
+}
+
 // Coming back to the app, or leaving it open past 4 am, turns to the new page.
 async function wake() {
   const day = m.today();
-  if (day !== now) { now = day; closeSlip(); ui.month = day; ui.key = day; ui.justToday = false; meetAnimal(); draw(); wiggle('arrive'); scrollTo(0, 0); }
+  if (day !== now) { now = day; closeSlip(); ui.month = day; ui.key = day; ui.justToday = false; meetAnimal(); draw(); wiggle('arrive'); scrollTo(0, 0); lookForUpdate(); }
   const s = $('#sky');
   if (s) s.outerHTML = skyView(new Date());
   const p = await rem.permission();
@@ -141,6 +151,7 @@ rem.permission().then(async (p) => {
   if (p === 'prompt' && rem.isApp()) ui.permission = await rem.askPermission(); // the app asks once, on first open
   draw();
   ringAgain();
+  lookForUpdate();
 });
 if (!rem.isApp()) {
   navigator.serviceWorker?.register('sw.js');
