@@ -26,7 +26,8 @@
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 24px/var(--l) var(--hand); -webkit-text-stroke: .3px; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
 h1, h2, p, ul, figure { margin: 0; padding: 0; font-weight: 400; }
-h2 { font-size: 24px; outline: 0; }
+h2 { font-size: 24px; }
+h2:focus-visible { outline: 0; }
 ul { list-style: none; }
 button, input { font: inherit; color: inherit; -webkit-text-stroke: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
 button { cursor: pointer; text-align: inherit; touch-action: manipulation; }
@@ -161,6 +162,8 @@ dialog[open] { animation: slip .2s ease-out; }
 .step output { min-width: 34px; text-align: center; }
 .acts { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 18px; }
 .acts button { height: var(--l); }
+/* Always in reach, however long the rest is. */
+.acts.stay { position: sticky; bottom: 0; margin: 0 -20px calc(var(--l) / -2); padding: 6px 20px; background: var(--paper); border-top: 1px solid var(--rule); }
 .main { position: relative; color: var(--pen); padding: 0 16px; }
 .under .main { position: absolute; right: 6px; top: 0; height: var(--l); font-size: 22px; }
 .sub .note { margin-left: 14px; }
