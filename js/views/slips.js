@@ -98,7 +98,7 @@ export function openSticker(book, key, swap) {
 }
 
 export function openUpdate({ version, notes }) {
-  open(html`<h2>There’s a new KISS</h2>
+  open(html`<h2 tabindex="-1" autofocus>There’s a new KISS</h2>
     ${notes.length > 0 && html`<ul class="news">${notes.map((n) => html`<li>${n}</li>`)}</ul>`}
     <p class="note">Tap Get it, then open the file when it’s downloaded. Your book stays as it is.</p>
     <div class="acts"><button type="submit" class="link">Later</button><a class="main" href="${downloadUrl(version)}" target="_blank" rel="noopener">Get it${raw(loop('get'))}</a></div>`);

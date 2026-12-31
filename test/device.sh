@@ -32,7 +32,7 @@ latest=$(curl -s https://api.github.com/repos/FilthyL/KISS/releases/latest | sed
 if [[ $latest == v* ]]; then
   until_true 15 sees 'new KISS' || fail "the old version didn't notice $latest"
   shot update
-  adb shell input tap $(find_text 'Get it')
+  adb shell input tap $(find_text 'Get it"')
   until_true 10 browsing || fail 'Get it did not open the download'
   say "An old version noticed $latest, and Get it opened the download"
 else say "No numbered release yet, so there was no update to notice"; fi
